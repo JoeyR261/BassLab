@@ -1,0 +1,484 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BassLab</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #090a0e;
+  color: #f5f5f7;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  padding: 22px 16px 40px;
+}
+
+.container {
+  max-width: 650px;
+  margin: auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: #a855f7;
+}
+
+.status {
+  color: #a855f7;
+  font-size: 12px;
+  background: #20152b;
+  padding: 8px 12px;
+  border-radius: 20px;
+}
+
+h1 {
+  font-size: 34px;
+  letter-spacing: -1.5px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #858593;
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+
+.card {
+  background: #121319;
+  border: 1px solid #24242c;
+  border-radius: 20px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+
+.track {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.cover {
+  width: 65px;
+  height: 65px;
+  border-radius: 15px;
+  background: linear-gradient(135deg,#9333ea,#3b0764,#080808);
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+}
+
+.track-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.track-info h3 {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.track-info p {
+  color: #858593;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+input[type=file] {
+  width: 100%;
+  margin-top: 18px;
+  color: #aaa;
+  font-size: 13px;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+  border-radius: 13px;
+  padding: 14px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.play {
+  flex: 1;
+  background: #a855f7;
+  color: white;
+}
+
+.secondary {
+  background: #24242c;
+  color: white;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.section-title h2 {
+  font-size: 18px;
+}
+
+.section-title span {
+  color: #999;
+  font-size: 12px;
+}
+
+.bass-box {
+  background: linear-gradient(135deg,#22102f,#13131a);
+  border: 1px solid #3a214e;
+}
+
+.bass-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.bass-header h2 {
+  font-size: 19px;
+}
+
+.value {
+  color: #c084fc;
+  font-weight: 700;
+}
+
+input[type=range] {
+  accent-color: #a855f7;
+  width: 100%;
+  cursor: pointer;
+}
+
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #999;
+  margin-top: 8px;
+}
+
+.eq {
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap: 12px 8px;
+}
+
+.band {
+  text-align: center;
+  background: #191a21;
+  border-radius: 12px;
+  padding: 12px 5px;
+}
+
+.band input {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  height: 115px;
+  width: 24px;
+  margin: 14px auto;
+}
+
+.band label {
+  font-size: 11px;
+  color: #c4c4cc;
+  display: block;
+}
+
+.band output {
+  color: #c084fc;
+  font-size: 11px;
+  display: block;
+}
+
+.master {
+  margin-top: 20px;
+}
+
+.master label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+footer {
+  text-align: center;
+  color: #686873;
+  font-size: 12px;
+  margin-top: 28px;
+}
+
+@media(min-width:550px) {
+  body { padding-top: 40px; }
+  h1 { font-size: 42px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">Bass<span>Lab</span></div>
+  <div class="status">● AUDIO ENGINE</div>
+</header>
+
+<h1>Feel the bass.</h1>
+<p class="subtitle">Your music. Your sound. Your rules.</p>
+
+<section class="card">
+  <div class="track">
+    <div class="cover">♫</div>
+    <div class="track-info">
+      <h3 id="trackName">No track selected</h3>
+      <p id="trackStatus">Choose an audio file to begin</p>
+    </div>
+  </div>
+
+  <input id="file" type="file" accept="audio/*">
+
+  <div class="buttons">
+    <button class="play" id="play">▶ Play</button>
+    <button class="secondary" id="reset">Reset EQ</button>
+  </div>
+</section>
+
+<section class="card bass-box">
+  <div class="bass-header">
+    <h2>🔥 Bass Boost</h2>
+    <output class="value" id="bassValue">+6 dB</output>
+  </div>
+
+  <input id="bass" type="range" min="0" max="18" value="6">
+  <div class="range-labels">
+    <span>Off</span>
+    <span>Maximum</span>
+  </div>
+</section>
+
+<section class="card">
+  <div class="section-title">
+    <h2>Equalizer</h2>
+    <span>10 BAND · CUSTOM</span>
+  </div>
+
+  <div class="eq" id="eq"></div>
+
+  <div class="master">
+    <label>
+      <span>Output Volume</span>
+      <output id="volValue">80%</output>
+    </label>
+    <input id="volume" type="range" min="0" max="100" value="80">
+  </div>
+</section>
+
+<footer>
+  BassLab · Personal Audio Experience
+  <br><br>
+  Audio processing depends on your device and browser.
+</footer>
+
+</div>
+
+<audio id="audio" playsinline></audio>
+
+<script>
+const audio = document.getElementById("audio");
+const fileInput = document.getElementById("file");
+const playBtn = document.getElementById("play");
+
+let ctx;
+let source;
+let bassFilter;
+let filters = [];
+let gain;
+let initialized = false;
+let currentURL;
+
+const frequencies = [31,62,125,250,500,1000,2000,4000,8000,16000];
+
+const eqContainer = document.getElementById("eq");
+
+frequencies.forEach((freq,i) => {
+  const band = document.createElement("div");
+  band.className = "band";
+
+  band.innerHTML = `
+    <label>${freq >= 1000 ? freq/1000+"k" : freq}</label>
+    <input type="range" min="-12" max="12" value="0"
+      step="1" data-band="${i}">
+    <output>0</output>
+    <label>dB</label>
+  `;
+
+  eqContainer.appendChild(band);
+});
+
+function initializeAudio() {
+  if(initialized) return;
+
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+
+  source = ctx.createMediaElementSource(audio);
+
+  bassFilter = ctx.createBiquadFilter();
+  bassFilter.type = "lowshelf";
+  bassFilter.frequency.value = 100;
+  bassFilter.gain.value = 6;
+
+  source.connect(bassFilter);
+
+  let previous = bassFilter;
+
+  frequencies.forEach((freq,i) => {
+    const filter = ctx.createBiquadFilter();
+
+    filter.type = "peaking";
+    filter.frequency.value = freq;
+    filter.Q.value = 1;
+    filter.gain.value = 0;
+
+    previous.connect(filter);
+    previous = filter;
+
+    filters.push(filter);
+  });
+
+  gain = ctx.createGain();
+  gain.gain.value = 0.8;
+
+  previous.connect(gain);
+  gain.connect(ctx.destination);
+
+  initialized = true;
+}
+
+fileInput.addEventListener("change", () => {
+  const file = fileInput.files[0];
+  if(!file) return;
+
+  if(currentURL) URL.revokeObjectURL(currentURL);
+
+  currentURL = URL.createObjectURL(file);
+  audio.src = currentURL;
+
+  document.getElementById("trackName").textContent = file.name;
+  document.getElementById("trackStatus").textContent = "Ready to play";
+  playBtn.textContent = "▶ Play";
+});
+
+playBtn.addEventListener("click", async () => {
+  if(!audio.src) {
+    fileInput.click();
+    return;
+  }
+
+  initializeAudio();
+
+  if(ctx.state === "suspended") await ctx.resume();
+
+  if(audio.paused) {
+    try {
+      await audio.play();
+      playBtn.textContent = "❚❚ Pause";
+      document.getElementById("trackStatus").textContent = "Now playing";
+    } catch(e) {
+      document.getElementById("trackStatus").textContent =
+        "Tap Play again to start audio";
+    }
+  } else {
+    audio.pause();
+    playBtn.textContent = "▶ Play";
+    document.getElementById("trackStatus").textContent = "Paused";
+  }
+});
+
+audio.addEventListener("ended", () => {
+  playBtn.textContent = "▶ Play";
+  document.getElementById("trackStatus").textContent = "Finished";
+});
+
+document.getElementById("bass").addEventListener("input", e => {
+  const value = Number(e.target.value);
+
+  document.getElementById("bassValue").textContent =
+    "+" + value + " dB";
+
+  if(initialized) bassFilter.gain.value = value;
+});
+
+document.querySelectorAll("[data-band]").forEach(input => {
+  input.addEventListener("input", e => {
+    const i = Number(e.target.dataset.band);
+    const value = Number(e.target.value);
+
+    e.target.parentElement.querySelector("output").textContent =
+      (value > 0 ? "+" : "") + value;
+
+    if(initialized) filters[i].gain.value = value;
+  });
+});
+
+document.getElementById("volume").addEventListener("input", e => {
+  const value = Number(e.target.value);
+
+  document.getElementById("volValue").textContent = value + "%";
+
+  if(initialized) gain.gain.value = value / 100;
+
+  if(!initialized) audio.volume = value / 100;
+});
+
+document.getElementById("reset").addEventListener("click", () => {
+  document.getElementById("bass").value = 6;
+  document.getElementById("bassValue").textContent = "+6 dB";
+
+  document.querySelectorAll("[data-band]").forEach(input => {
+    input.value = 0;
+    input.parentElement.querySelector("output").textContent = "0";
+  });
+
+  document.getElementById("volume").value = 80;
+  document.getElementById("volValue").textContent = "80%";
+
+  if(initialized) {
+    bassFilter.gain.value = 6;
+    filters.forEach(f => f.gain.value = 0);
+    gain.gain.value = 0.8;
+  } else {
+    audio.volume = 0.8;
+  }
+});
+</script>
+</body>
+</html>
